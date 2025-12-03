@@ -10,12 +10,7 @@ const AppContextProvider = ({children}) => {
     const backendUrl = import.meta.env.VITE_BACKEND_URL
 
     const [doctors,setDoctors] = useState([])
-
-    const value = {
-        doctors,
-        currencySymbol,
-        backendUrl
-    }
+    const [token,setToken] = useState(localStorage.getItem('token') ? localStorage.getItem('token') : false)
 
     const getDocotorsData = async () => {
         try {
@@ -32,6 +27,14 @@ const AppContextProvider = ({children}) => {
             console.log(error)
             toast.error(error.message)
         }
+    }
+
+    const value = {
+        doctors,
+        currencySymbol,
+        backendUrl,
+        token,
+        setToken
     }
 
     useEffect(() => {
