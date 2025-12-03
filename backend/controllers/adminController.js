@@ -85,4 +85,17 @@ const loginAdmin = async (req,res) =>{
     }
 }
 
-export {addDoctor,loginAdmin}
+//API to get all doctors list for admin panel
+const getAllDoctors = async (req,res) => {
+    try {
+
+        const doctors = await doctorModel.find({}).select("-password")
+        return res.status(200).json({success:true, doctors})
+
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({success:false,message:error.message})
+    }
+}
+
+export {addDoctor,loginAdmin,getAllDoctors}
